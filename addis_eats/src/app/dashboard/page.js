@@ -22,7 +22,16 @@ function DataTable({ caption, headers, rows }) {
 
 export default async function DashboardPage() {
   const user = await requireAuth("/dashboard");
-  const summary = await getOrderDashboardSummary(user.id);
+  let summary;
+  try {
+    summary = await getOrderDashboardSummary(user.id);
+  } catch (error) {
+    console.error("Dashboard data failed", {
+      userId: user.id,
+      message: error instanceof Error ? error.message : String(error),
+    });
+    throw error;
+  }
   const revenueRows = summary.byNeighborhood.map((row) => [row.area, etb(row.revenue)]);
   const trendRows = summary.byDay.map((row) => [row.date, `${row.orders} ${row.orders === 1 ? "order" : "orders"}`]);
 

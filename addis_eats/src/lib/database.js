@@ -42,6 +42,15 @@ export async function ensureDatabase() {
         status TEXT NOT NULL,
         created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
       )`,
+      sql`ALTER TABLE orders ADD COLUMN IF NOT EXISTS neighborhood TEXT NOT NULL DEFAULT 'Other'`,
+      sql`ALTER TABLE orders ADD COLUMN IF NOT EXISTS payment_method TEXT NOT NULL DEFAULT 'cash'`,
+      sql`ALTER TABLE orders ADD COLUMN IF NOT EXISTS items_json TEXT NOT NULL DEFAULT '[]'`,
+      sql`ALTER TABLE orders ADD COLUMN IF NOT EXISTS subtotal INTEGER NOT NULL DEFAULT 0`,
+      sql`ALTER TABLE orders ADD COLUMN IF NOT EXISTS delivery_fee INTEGER NOT NULL DEFAULT 150`,
+      sql`ALTER TABLE orders ADD COLUMN IF NOT EXISTS total INTEGER NOT NULL DEFAULT 0`,
+      sql`ALTER TABLE orders ADD COLUMN IF NOT EXISTS idempotency_key TEXT`,
+      sql`ALTER TABLE orders ADD COLUMN IF NOT EXISTS status TEXT NOT NULL DEFAULT 'placed'`,
+      sql`ALTER TABLE orders ADD COLUMN IF NOT EXISTS created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()`,
       sql`CREATE INDEX IF NOT EXISTS orders_user_created ON orders (user_id, created_at DESC)`,
       sql`CREATE UNIQUE INDEX IF NOT EXISTS orders_user_idempotency ON orders (user_id, idempotency_key)`,
     ]).catch((error) => {
