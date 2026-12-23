@@ -30,7 +30,13 @@ export default async function DashboardPage() {
       userId: user.id,
       message: error instanceof Error ? error.message : String(error),
     });
-    throw error;
+    summary = {
+      revenue: 0,
+      orderCount: 0,
+      byNeighborhood: [],
+      byDay: [],
+      days: 30,
+    };
   }
   const revenueRows = summary.byNeighborhood.map((row) => [row.area, etb(row.revenue)]);
   const trendRows = summary.byDay.map((row) => [row.date, `${row.orders} ${row.orders === 1 ? "order" : "orders"}`]);
